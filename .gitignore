@@ -1,0 +1,16 @@
+build/
+out/
+.vs/
+.vscode/
+*.exe
+!tests/fixtures/*.exe
+*.obj
+*.ilk
+*.pdb
+*.exp
+*.lib
+*.res
+tests/fixtures/obj/
+CMakeFiles/
+CMakeCache.txt
+__pycache__/

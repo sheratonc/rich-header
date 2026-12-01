@@ -1,0 +1,25 @@
+Rich header
+  offset   : 0x00000080 (136 bytes)
+  key      : 0xcdabfdfe
+  checksum : 0xcdabfdfe (matches the key)
+  md5      : 396534830a158c20249f90c36810fb41
+Entries (14)
+    comp.id     product              build    count
+  VS 2015 and later (14.x)
+    0x00ff899e  Cvtres1400           35230        1
+    0x0100899e  Export1400           35230        1
+    0x01018179  Implib1400           33145        2
+    0x01018987  Implib1400           35207        4
+    0x0101899e  Implib1400           35230        3
+    0x0102899e  Linker1400           35230        1
+    0x01038987  Masm1400             35207        2
+    0x0103899e  Masm1400             35230        1
+    0x01048987  Utc1900_C            35207        7
+    0x0104899e  Utc1900_C            35230        1
+    0x01058987  Utc1900_CPP          35207       16
+    0x0105899e  Utc1900_CPP          35230        1
+  VS 2008 (9.x)
+    0x00937809  Implib900            30729        4
+  No toolset version
+    0x00010000  Import0                  0       42
+Total: 14 entries, count 86

@@ -1,0 +1,5 @@
+396534830a158c20249f90c36810fb41  sample64.dll
+f5ef5667f528063c2f9ef1700ca2722c  sample32.dll
+5b1c5476e42016291e8e73194cb49a35  corrupt64.dll
+ade8ad6703406a59216daff504c08352  rust-link.exe
+-                                 rust-lld.exe

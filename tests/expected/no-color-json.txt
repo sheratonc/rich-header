@@ -1,0 +1,4 @@
+{
+  "file": "rust-lld.exe",
+  "rich_header": null
+}

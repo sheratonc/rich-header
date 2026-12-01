@@ -1,0 +1,24 @@
+// sample.rc: a version resource for the test fixtures. rc compiles it to
+// sample.res and cvtres converts that to an object file, which the linker
+// records under Cvtres1400.
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x40004
+FILETYPE 2
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "rich-header test fixture"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "ProductName", "rich-header"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,12 @@
+Rich header
+  offset   : 0x00000080 (40 bytes)
+  key      : 0x8a54475d
+  checksum : 0x8a54475d (matches the key)
+  md5      : ade8ad6703406a59216daff504c08352
+Entries (2)
+    comp.id     product              build    count
+  VS 2015 and later (14.x)
+    0x0102899e  Linker1400           35230        1
+  Unknown product ids
+    0x00000000  unknown (0x0000)         0        2
+Total: 2 entries, count 3

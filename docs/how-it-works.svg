@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t d">
+  <title id="t">How the Rich header works</title>
+  <desc id="d">The Rich header of sample64.dll: where it sits in the file, its masked and decoded dwords, and the checksum that equals its key.</desc>
+  <style>
+    text { font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+    .fade { opacity: 0; animation: fade 0.6s ease-out forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; } }
+  </style>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1c2128"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#30363d" stroke-width="2"/></pattern>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#e3b341"/><stop offset="0.6" stop-color="#e3b341" stop-opacity="0.35"/><stop offset="1" stop-color="#e3b341" stop-opacity="0"/></linearGradient>
+    <clipPath id="card"><rect width="1200" height="600" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="600" fill="#0d1117"/>
+    <rect width="1200" height="600" fill="url(#dots)"/>
+    <rect width="1200" height="3" fill="url(#edge)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="598.5" rx="15.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text x="40" y="48" font-size="13" fill="#e3b341" text-anchor="start" letter-spacing="2" xml:space="preserve">HOW THE RICH HEADER WORKS · sample64.dll</text>
+  <text x="40" y="76" font-size="13" fill="#8b949e" text-anchor="start" xml:space="preserve">Real bytes from the test fixture. Every dword before “Rich” is XORed with the key, and the key is a checksum of everything before it.</text>
+  <rect x="328.8" y="104" width="26.2" height="40" fill="url(#hatch)" stroke="#30363d"/>
+  <rect class="fade" style="animation-delay: 0.00s" x="40.0" y="104" width="70.0" height="40" fill="#6e7681" fill-opacity="0.6" stroke="#0d1117"/>
+  <text x="75.0" y="129" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700" xml:space="preserve">DOS header</text>
+  <text x="42.0" y="158" font-size="10" fill="#6e7681" text-anchor="start" xml:space="preserve">0x0</text>
+  <rect class="fade" style="animation-delay: 0.15s" x="110.0" y="104" width="70.0" height="40" fill="#79c0ff" fill-opacity="0.85" stroke="#0d1117"/>
+  <text x="145.0" y="129" font-size="10" fill="#0d1117" text-anchor="middle" font-weight="700" xml:space="preserve">DOS stub</text>
+  <text x="112.0" y="158" font-size="10" fill="#6e7681" text-anchor="start" xml:space="preserve">0x40</text>
+  <rect class="fade" style="animation-delay: 0.30s" x="180.0" y="104" width="148.8" height="40" fill="#e3b341" fill-opacity="0.85" stroke="#0d1117"/>
+  <text x="254.4" y="129" font-size="11.5" fill="#0d1117" text-anchor="middle" font-weight="700" xml:space="preserve">Rich header</text>
+  <text x="182.0" y="158" font-size="10" fill="#6e7681" text-anchor="start" xml:space="preserve">0x80</text>
+  <rect class="fade" style="animation-delay: 0.45s" x="355.0" y="104" width="805.0" height="40" fill="#7ee787" fill-opacity="0.85" stroke="#0d1117"/>
+  <text x="757.5" y="129" font-size="11.5" fill="#0d1117" text-anchor="middle" font-weight="700" xml:space="preserve">PE header, section table, padding</text>
+  <text x="357.0" y="158" font-size="10" fill="#6e7681" text-anchor="start" xml:space="preserve">0x120</text>
+  <text x="1160" y="158" font-size="10" fill="#6e7681" text-anchor="end" xml:space="preserve">0x400</text>
+  <text x="40" y="96" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">first 0x400 bytes of the file (SizeOfHeaders), to scale</text>
+  <path d="M180.0,144 L40,196 M328.8,144 L700,196" fill="none" stroke="#e3b341" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+  <rect x="40" y="196" width="660" height="334" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="56" y="222" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">offset</text>
+  <text x="130" y="222" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">stored</text>
+  <text x="236" y="222" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">^ key</text>
+  <text x="342" y="222" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">decoded</text>
+  <text x="448" y="222" font-size="10.5" fill="#6e7681" text-anchor="start" xml:space="preserve">meaning</text>
+  <text x="56" y="244" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.50s" xml:space="preserve">0x0080</text>
+  <text x="130" y="244" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.50s" xml:space="preserve">0x9ec59cba</text>
+  <text x="236" y="244" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.50s" xml:space="preserve">→</text>
+  <text x="342" y="244" font-size="11.5" fill="#e3b341" text-anchor="start" class="fade" style="animation-delay: 0.50s" xml:space="preserve">&quot;DanS&quot;</text>
+  <text x="448" y="244" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.50s" xml:space="preserve">start marker</text>
+  <text x="56" y="265" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.56s" xml:space="preserve">0x0084</text>
+  <text x="130" y="265" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.56s" xml:space="preserve">0xcdabfdfe</text>
+  <text x="236" y="265" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.56s" xml:space="preserve">→</text>
+  <text x="342" y="265" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.56s" xml:space="preserve">0, 0, 0</text>
+  <text x="448" y="265" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.56s" xml:space="preserve">3 padding dwords (the key itself)</text>
+  <text x="56" y="286" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.62s" xml:space="preserve">0x0090</text>
+  <text x="130" y="286" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.62s" xml:space="preserve">0xcd3885f7</text>
+  <text x="236" y="286" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.62s" xml:space="preserve">→</text>
+  <text x="342" y="286" font-size="11.5" fill="#e6edf3" text-anchor="start" class="fade" style="animation-delay: 0.62s" xml:space="preserve">0x00937809</text>
+  <text x="448" y="286" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.62s" xml:space="preserve">comp.id: Implib900, build 30729</text>
+  <text x="56" y="307" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.68s" xml:space="preserve">0x0094</text>
+  <text x="130" y="307" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.68s" xml:space="preserve">0xcdabfdfa</text>
+  <text x="236" y="307" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.68s" xml:space="preserve">→</text>
+  <text x="342" y="307" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.68s" xml:space="preserve">4</text>
+  <text x="448" y="307" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.68s" xml:space="preserve">count</text>
+  <text x="56" y="328" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.74s" xml:space="preserve">0x0098</text>
+  <text x="130" y="328" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.74s" xml:space="preserve">0xccaa7c87</text>
+  <text x="236" y="328" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.74s" xml:space="preserve">→</text>
+  <text x="342" y="328" font-size="11.5" fill="#e6edf3" text-anchor="start" class="fade" style="animation-delay: 0.74s" xml:space="preserve">0x01018179</text>
+  <text x="448" y="328" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.74s" xml:space="preserve">comp.id: Implib1400, build 33145</text>
+  <text x="56" y="349" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.80s" xml:space="preserve">0x009c</text>
+  <text x="130" y="349" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.80s" xml:space="preserve">0xcdabfdfc</text>
+  <text x="236" y="349" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.80s" xml:space="preserve">→</text>
+  <text x="342" y="349" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.80s" xml:space="preserve">2</text>
+  <text x="448" y="349" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.80s" xml:space="preserve">count</text>
+  <text x="56" y="370" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.86s" xml:space="preserve">0x00a0</text>
+  <text x="130" y="370" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.86s" xml:space="preserve">0xccaa7479</text>
+  <text x="236" y="370" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.86s" xml:space="preserve">→</text>
+  <text x="342" y="370" font-size="11.5" fill="#e6edf3" text-anchor="start" class="fade" style="animation-delay: 0.86s" xml:space="preserve">0x01018987</text>
+  <text x="448" y="370" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.86s" xml:space="preserve">comp.id: Implib1400, build 35207</text>
+  <text x="56" y="391" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.92s" xml:space="preserve">0x00a4</text>
+  <text x="130" y="391" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 0.92s" xml:space="preserve">0xcdabfdfa</text>
+  <text x="236" y="391" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.92s" xml:space="preserve">→</text>
+  <text x="342" y="391" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.92s" xml:space="preserve">4</text>
+  <text x="448" y="391" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 0.92s" xml:space="preserve">count</text>
+  <text x="56" y="412" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 0.98s" xml:space="preserve">... 10 more entries ...</text>
+  <text x="56" y="433" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.04s" xml:space="preserve">0x00f8</text>
+  <text x="130" y="433" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 1.04s" xml:space="preserve">0xcca97460</text>
+  <text x="236" y="433" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.04s" xml:space="preserve">→</text>
+  <text x="342" y="433" font-size="11.5" fill="#e6edf3" text-anchor="start" class="fade" style="animation-delay: 1.04s" xml:space="preserve">0x0102899e</text>
+  <text x="448" y="433" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 1.04s" xml:space="preserve">comp.id: Linker1400, build 35230</text>
+  <text x="56" y="454" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.10s" xml:space="preserve">0x00fc</text>
+  <text x="130" y="454" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 1.10s" xml:space="preserve">0xcdabfdff</text>
+  <text x="236" y="454" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.10s" xml:space="preserve">→</text>
+  <text x="342" y="454" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 1.10s" xml:space="preserve">1</text>
+  <text x="448" y="454" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 1.10s" xml:space="preserve">count</text>
+  <text x="56" y="475" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.16s" xml:space="preserve">0x0100</text>
+  <text x="130" y="475" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 1.16s" xml:space="preserve">0x68636952</text>
+  <text x="342" y="475" font-size="11.5" fill="#e3b341" text-anchor="start" class="fade" style="animation-delay: 1.16s" xml:space="preserve">&quot;Rich&quot;</text>
+  <text x="448" y="475" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 1.16s" xml:space="preserve">end marker, not masked</text>
+  <text x="56" y="496" font-size="11.5" fill="#6e7681" text-anchor="start" class="fade" style="animation-delay: 1.22s" xml:space="preserve">0x0104</text>
+  <text x="130" y="496" font-size="11.5" fill="#79c0ff" text-anchor="start" class="fade" style="animation-delay: 1.22s" xml:space="preserve">0xcdabfdfe</text>
+  <text x="342" y="496" font-size="11.5" fill="#e3b341" text-anchor="start" class="fade" style="animation-delay: 1.22s" xml:space="preserve">0xcdabfdfe</text>
+  <text x="448" y="496" font-size="11.5" fill="#8b949e" text-anchor="start" class="fade" style="animation-delay: 1.22s" xml:space="preserve">the key: XOR mask and checksum</text>
+  <rect x="740" y="196" width="420" height="214" rx="8" fill="#161b22" stroke="#e3b341"/>
+  <rect x="740" y="196" width="420" height="28" rx="8" fill="#e3b341" fill-opacity="0.14"/>
+  <text x="754" y="215" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="700" xml:space="preserve">The checksum (= the key)</text>
+  <text x="754" y="248" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">offset of “DanS”</text>
+  <text x="1146" y="248" font-size="11.5" fill="#79c0ff" text-anchor="end" xml:space="preserve">0x00000080</text>
+  <text x="754" y="268" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">+ bytes 0..0x7f, each rotated left</text>
+  <text x="1146" y="268" font-size="11.5" fill="#79c0ff" text-anchor="end" xml:space="preserve">0x884f33a1</text>
+  <text x="754" y="288" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">  by its offset; e_lfanew skipped</text>
+  <text x="754" y="308" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">+ each comp.id rotated left</text>
+  <text x="1146" y="308" font-size="11.5" fill="#79c0ff" text-anchor="end" xml:space="preserve">0x455cc9dd</text>
+  <text x="754" y="328" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">  by its count</text>
+  <line x1="754" y1="340" x2="1146" y2="340" stroke="#30363d"/>
+  <text x="754" y="358" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">= mod 2^32</text>
+  <text x="1146" y="358" font-size="11.5" fill="#7ee787" text-anchor="end" font-weight="700" xml:space="preserve">0xcdabfdfe = key ✓</text>
+  <text x="754" y="386" font-size="11" fill="#6e7681" text-anchor="start" xml:space="preserve">Change a count, a comp.id or a stub byte and the</text>
+  <text x="754" y="402" font-size="11" fill="#6e7681" text-anchor="start" xml:space="preserve">sum no longer matches (corrupt64.dll).</text>
+  <rect x="740" y="428" width="420" height="98" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="754" y="450" font-size="12" fill="#e6edf3" text-anchor="start" font-weight="700" xml:space="preserve">--hash</text>
+  <text x="754" y="472" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">MD5 of the 128 decoded bytes from “DanS”</text>
+  <text x="754" y="490" font-size="11.5" fill="#8b949e" text-anchor="start" xml:space="preserve">up to, not including, “Rich”:</text>
+  <text x="754" y="512" font-size="12" fill="#56d4dd" text-anchor="start" xml:space="preserve">396534830a158c20249f90c36810fb41</text>
+  <text x="40" y="560" font-size="12" fill="#8b949e" text-anchor="start" xml:space="preserve">rich-header scans back from e_lfanew for “Rich”, reads the key after it, then walks back to the dword that decodes to “DanS”.</text>
+  <text x="40" y="580" font-size="12" fill="#8b949e" text-anchor="start" xml:space="preserve">Products are named from the comp.id&#x27;s high word; the low word is the tool&#x27;s build number (35230 for the fixture&#x27;s own objects).</text>
+</svg>

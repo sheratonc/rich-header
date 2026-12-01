@@ -1,0 +1,39 @@
+[
+  {
+    "file": "corrupt64.dll",
+    "rich_header": {
+      "offset": 128,
+      "size": 136,
+      "key": "0xcdabfdfe",
+      "checksum": "0xd6e37e8e",
+      "checksum_valid": false,
+      "padding_valid": true,
+      "md5": "5b1c5476e42016291e8e73194cb49a35",
+      "total_count": 87,
+      "entries": [
+        {"comp_id": "0x00937809", "product_id": 147, "product": "Implib900", "toolset": "9.x", "build": 30729, "count": 5},
+        {"comp_id": "0x01018179", "product_id": 257, "product": "Implib1400", "toolset": "14.x", "build": 33145, "count": 2},
+        {"comp_id": "0x01018987", "product_id": 257, "product": "Implib1400", "toolset": "14.x", "build": 35207, "count": 4},
+        {"comp_id": "0x01038987", "product_id": 259, "product": "Masm1400", "toolset": "14.x", "build": 35207, "count": 2},
+        {"comp_id": "0x01048987", "product_id": 260, "product": "Utc1900_C", "toolset": "14.x", "build": 35207, "count": 7},
+        {"comp_id": "0x01058987", "product_id": 261, "product": "Utc1900_CPP", "toolset": "14.x", "build": 35207, "count": 16},
+        {"comp_id": "0x0101899e", "product_id": 257, "product": "Implib1400", "toolset": "14.x", "build": 35230, "count": 3},
+        {"comp_id": "0x00010000", "product_id": 1, "product": "Import0", "toolset": "none", "build": 0, "count": 42},
+        {"comp_id": "0x0104899e", "product_id": 260, "product": "Utc1900_C", "toolset": "14.x", "build": 35230, "count": 1},
+        {"comp_id": "0x0105899e", "product_id": 261, "product": "Utc1900_CPP", "toolset": "14.x", "build": 35230, "count": 1},
+        {"comp_id": "0x0103899e", "product_id": 259, "product": "Masm1400", "toolset": "14.x", "build": 35230, "count": 1},
+        {"comp_id": "0x00ff899e", "product_id": 255, "product": "Cvtres1400", "toolset": "14.x", "build": 35230, "count": 1},
+        {"comp_id": "0x0100899e", "product_id": 256, "product": "Export1400", "toolset": "14.x", "build": 35230, "count": 1},
+        {"comp_id": "0x0102899e", "product_id": 258, "product": "Linker1400", "toolset": "14.x", "build": 35230, "count": 1}
+      ]
+    }
+  },
+  {
+    "file": "rust-lld.exe",
+    "rich_header": null
+  },
+  {
+    "file": "sample_c.c",
+    "error": "not a PE file (no MZ header)"
+  }
+]

@@ -1,0 +1,25 @@
+[1mRich header[0m
+  offset   : [36m0x00000080[0m (136 bytes)
+  key      : [36m0xcdabfdfe[0m
+  checksum : [36m0xd6e37e8e[0m ([1m[31mMISMATCH[0m[31m: edited after linking[0m)
+  md5      : [36m5b1c5476e42016291e8e73194cb49a35[0m
+[1mEntries (14)[0m
+    [2mcomp.id     product              build    count[0m
+  [35mVS 2015 and later (14.x)[0m
+    [2m0x00ff899e[0m  [32mCvtres1400          [0m 35230        1
+    [2m0x0100899e[0m  [32mExport1400          [0m 35230        1
+    [2m0x01018179[0m  [32mImplib1400          [0m 33145        2
+    [2m0x01018987[0m  [32mImplib1400          [0m 35207        4
+    [2m0x0101899e[0m  [32mImplib1400          [0m 35230        3
+    [2m0x0102899e[0m  [32mLinker1400          [0m 35230        1
+    [2m0x01038987[0m  [32mMasm1400            [0m 35207        2
+    [2m0x0103899e[0m  [32mMasm1400            [0m 35230        1
+    [2m0x01048987[0m  [32mUtc1900_C           [0m 35207        7
+    [2m0x0104899e[0m  [32mUtc1900_C           [0m 35230        1
+    [2m0x01058987[0m  [32mUtc1900_CPP         [0m 35207       16
+    [2m0x0105899e[0m  [32mUtc1900_CPP         [0m 35230        1
+  [35mVS 2008 (9.x)[0m
+    [2m0x00937809[0m  [32mImplib900           [0m 30729        5
+  [35mNo toolset version[0m
+    [2m0x00010000[0m  [32mImport0             [0m     0       42
+Total: 14 entries, count 87

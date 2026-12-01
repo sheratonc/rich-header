@@ -1,0 +1,1 @@
+no Rich header (other linkers, .NET compilers and old versions of link.exe do not write one)
